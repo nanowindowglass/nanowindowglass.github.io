@@ -499,6 +499,34 @@ button{font:inherit}
 .case-link .arrow{transition:transform .15s ease}
 .case-card:hover .case-link .arrow{transform:translateX(3px)}
 
+/* ===== 더 많은 시공 사례 (접기/펼치기) ===== */
+.more-cases{margin-top:26px;border-top:2px solid var(--ink)}
+.more-cases>summary{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:60px;padding:18px 2px;cursor:pointer;
+  font-size:1.04rem;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.5;
+}
+.more-cases>summary::-webkit-details-marker{display:none}
+.more-cases>summary .more-label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.more-cases>summary .more-count{
+  font-size:12.5px;font-weight:700;color:var(--accent-dark);
+  background:var(--sky-soft);padding:4px 9px;border-radius:6px;letter-spacing:0;
+}
+.more-cases>summary .more-hint{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.more-cases>summary .more-icon{
+  position:relative;flex:0 0 auto;width:26px;height:26px;
+  border:1.5px solid var(--ink);border-radius:50%;
+}
+.more-cases>summary .more-icon::before,.more-cases>summary .more-icon::after{
+  content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);
+  transform:translate(-50%,-50%);transition:transform .2s ease;
+}
+.more-cases>summary .more-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.more-cases[open]>summary .more-icon::after{transform:translate(-50%,-50%) rotate(0deg)}
+.more-cases .case-grid{padding-top:8px;padding-bottom:4px}
+.more-cases .case-more-note{margin-top:14px;font-size:12.5px;color:#7a8a99;letter-spacing:0}
+
 /* ===== 가이드·칼럼 ===== */
 .guide{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .guide-grid{display:grid;gap:28px}
@@ -961,6 +989,122 @@ button{font:inherit}
         </article>
 
       </div>
+
+      <details class="more-cases" id="more-cases">
+        <summary>
+          <span class="more-label">더 많은 시공 사례 보기 <span class="more-count">8건</span> <span class="more-hint">공장·상가·전원주택·부분 교체까지</span></span>
+          <span class="more-icon" aria-hidden="true"></span>
+        </summary>
+
+        <div class="case-grid">
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-habuk.jpg" alt="양산 하북면 공장 구형 하이샷시 창틀에 KCC 118 문짝바로 창짝을 보수한 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">양산시 하북면 순지리 · 공장</span>
+              <h3>창짝이 비어 있던 공장 창호, KCC 118 문짝바로 보수</h3>
+              <p>구형 하이샷시 창틀은 그대로 살리고, 가장 얇은 KCC 정품 118 문짝바로 창짝을 맞춤 제작해 끼웠습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224516015912" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-hwamyeong.jpg" alt="부산 북구 화명동 롯데낙천대아파트 45평형 KCC EMAX·24T 로이 복층유리 전체 교체 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">부산 북구 화명동 · 롯데낙천대아파트 111동 45평</span>
+              <h3>KCC EMAX 정품·24T 로이 복층유리 전체 교체</h3>
+              <p>45평형 창호 전체를 KCC EMAX 본사 품질보증 정품 백색과 24T 로이 복층유리로 교체했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224502772738" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-alps.jpg" alt="울산 울주군 영남알프스타운 103동 거실창을 백색 KCC 미닫이 창호로 교체한 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">울산 울주군 삼남읍 · 영남알프스타운 103동</span>
+              <h3>누수·개폐불량 거실 시스템창, KCC 미닫이 창호로 교체</h3>
+              <p>노후 패킹·실리콘 누수와 부속을 구하기 어려운 개폐불량을 함께 해결하려 거실창을 KCC 미닫이 창호로 바꿨습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224488117972" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-sincheon.jpg" alt="울산 북구 신천엠코타운 대피실에 KCC 정품 백색 하이샷시로 교체한 창문" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">울산 북구 · 신천엠코타운 대피실</span>
+              <h3>강풍에 파손된 대피실 케이스먼트 창, 하이샷시로 교체</h3>
+              <p>암대와 경첩이 파손돼 창짝 이탈이 우려되던 대피실 창을 철거하고 KCC 정품 백색 하이샷시로 교체했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224486363344" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-halla.jpg" alt="울산 중구 서동 한라강변아파트 예림자연창 정품 백색·22T 복층유리 교체 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">울산 중구 서동 · 한라강변아파트</span>
+              <h3>예림자연창 정품·22T 복층유리로 가성비 있게 교체</h3>
+              <p>예산을 고려해 예림자연창 정품 백색 프레임과 22T 복층유리를 적용, 합리적인 구성으로 샷시를 교체했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224479740981" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-yangnam.jpg" alt="경주 양남면 전원주택 세탁실 KCC 터닝도어와 현관 롤방충망 시공 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">경주 양남면 · 전원주택</span>
+              <h3>세탁실 KCC 터닝도어·슬라이딩 샷시, 현관 롤방충망까지</h3>
+              <p>전원주택 세탁실에 KCC 터닝도어와 미닫이 슬라이딩 샷시를 시공하고, 현관에는 롤방충망을 함께 설치했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224471701558" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-busan-store.jpg" alt="부산 상가 전면을 알루미늄 헨켈 색상 창호와 강화도어로 새로 시공한 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">부산 · 상가 전면</span>
+              <h3>알루미늄 헨켈 색상으로 상가 전면 시공, 강화도어까지</h3>
+              <p>오래된 알루미늄 샷시를 철거하고 상가 전면을 알루미늄 헨켈 색상 창호와 알루미늄 도어·강화도어로 새로 구성했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224458018715" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-seongjin.jpg" alt="울산 중구 동동 성진파크 구축 아파트 KCC EMAX 정품 샷시 전체 교체 모습" width="675" height="900" loading="lazy">
+              <span class="media-tag">실제 시공 현장</span>
+            </div>
+            <div class="case-body">
+              <span class="case-loc">울산 중구 동동 · 성진파크</span>
+              <h3>구축 아파트 전체 교체, KCC EMAX 정품 창호 시공</h3>
+              <p>인테리어 공사에 맞춰 기존 창호를 철거하고 KCC EMAX 정품 백색 샷시로 교체, 외부 24T·내부 22T 복층유리를 적용했습니다.</p>
+              <a class="case-link" href="https://blog.naver.com/nano_glass/224447101477" target="_blank" rel="noopener">시공 후기 보기 <svg class="arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+        </div>
+        <p class="case-more-note">* 각 사례는 나노창호 네이버 블로그의 실제 시공 후기로 연결됩니다.</p>
+      </details>
     </div>
   </section>
 
